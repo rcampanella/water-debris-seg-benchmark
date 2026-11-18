@@ -47,8 +47,7 @@ def verify_flow_layout(
     if split_root is None:
         raise FileNotFoundError(
             f"No FloW-Img {split} split under {root}. "
-            "Expected e.g. test/images/ + test/Annotations/ (VOC). "
-            "See water-debris-seg/docs/FLOW_DATA.md"
+            "Expected e.g. test/images/ + test/Annotations/ (VOC)."
         )
 
     images = split_root / "images"

@@ -29,7 +29,7 @@ def third_party_root() -> Path:
     return Path(os.environ.get("WATER_DEBRIS_THIRD_PARTY", scratch_root() / "third_party"))
 
 
-# Datasets moved to home after the 2026-10-23 scratch purge deleted re-created files (decision log).
+# Datasets moved to home after the 2026-10-23 scratch purge deleted re-created files.
 HOME_DATA = Path(__file__).resolve().parents[2] / "data" / "water_debris"
 _ON_HOME = {"cansurf": HOME_DATA / "cansurf_home"}
 

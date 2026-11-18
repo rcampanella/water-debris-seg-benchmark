@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter, defaultdict
+import os
 from pathlib import Path
 
 import cv2
@@ -33,6 +34,8 @@ import numpy as np
 from PIL import Image
 
 from prepare_lars_yolo import KEEP, NAMES, YOLO_ID
+
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
 
 
 def polygon(mask: np.ndarray):
@@ -105,8 +108,8 @@ def build(lars: Path, split: str, name: str, out: Path, with_iou: bool):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lars", type=Path, default=Path("/scratch-shared/rcampanella/water-debris-seg/data/lars"))
-    ap.add_argument("--out", type=Path, default=Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/yolo_seg"))
+    ap.add_argument("--lars", type=Path, default=SCRATCH / "data/lars")
+    ap.add_argument("--out", type=Path, default=SCRATCH / "data/lars/yolo_seg")
     ap.add_argument("--with-water-sky", action="store_true", help="11 classes: + Water (9), Sky (10)")
     ap.add_argument("--eval-dir", type=Path, default=Path(__file__).resolve().parents[2] / "eval_outputs/water_debris_seg/ablations/11_yolo26_family")
     args = ap.parse_args()

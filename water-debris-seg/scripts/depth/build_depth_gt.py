@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Depth ground truth for the water-surface depth benchmark (eval_outputs/water_debris_depth/README.md § Ground truth).
+"""Depth ground truth for the water-surface depth benchmark.
 
 Versions
   pohang  uhrig : Uhrig et al. 2017 steps 1-6 (IMU de-skew, 11-scan accumulation with the released SLAM trajectory,

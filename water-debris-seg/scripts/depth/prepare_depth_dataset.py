@@ -17,12 +17,15 @@ import hashlib
 import io
 import json
 import os
+from pathlib import Path
 import shutil
 import zipfile
 from multiprocessing import get_context
 
 import cv2
 import numpy as np
+
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
 
 SPLITS = {"train": "train", "test_day": "test_day", "test_night": "test_night"}
 _G = {}
@@ -74,8 +77,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", choices=["pohang", "multiaqua"], required=True)
     ap.add_argument("--manifest", required=True); ap.add_argument("--gt", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--raw-root", default="/scratch-shared/rcampanella/water-debris-seg/depth_raw")
-    ap.add_argument("--mq-zip", default="/scratch-shared/rcampanella/water-debris-seg/depth_raw/multiaqua/MULTIAQUA_full.zip")
+    ap.add_argument("--raw-root", default=str(SCRATCH / "depth_raw"))
+    ap.add_argument("--mq-zip", default=str(SCRATCH / "depth_raw/multiaqua/MULTIAQUA_full.zip"))
     ap.add_argument("--workers", type=int, default=16)
     a = ap.parse_args()
     root = f"{a.out}/{a.source}"

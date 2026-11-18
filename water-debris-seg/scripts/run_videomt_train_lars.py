@@ -52,6 +52,10 @@ def main() -> None:
 
     _patch_wandb()
 
+    from water_debris_seg.videomt.config_env import enable_env_vars_in_configs
+
+    enable_env_vars_in_configs()  # ${WATER_DEBRIS_SCRATCH_ROOT} in configs/ablation07_*.yaml
+
     from train_net_video import default_argument_parser, launch, main as train_main
 
     parser = default_argument_parser()

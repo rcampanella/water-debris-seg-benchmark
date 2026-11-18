@@ -21,6 +21,7 @@ import hashlib
 import json
 import math
 import random
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -37,7 +38,8 @@ import water_debris_seg.yolo_lora  # noqa: E402,F401  (unpickle LoRA checkpoints
 from water_debris_seg.yolo_focal import FocalBCE  # noqa: E402
 
 ABL = REPO / "eval_outputs/water_debris_seg/ablations/10_yolo_lars_boxes"
-DATA = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+DATA = SCRATCH / "data/lars"
 MODELS = {"full_bce": "lars_full_stageB", "full_focal": "lars_full_focal_stageB",
           "lora_bce": "lars_lora_stageB", "lora_focal": "lars_lora_focal_stageB"}
 GAMMA, ALPHA = 1.5, 0.25

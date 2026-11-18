@@ -1,4 +1,4 @@
-"""Guards for scripts/eval_coco_bbox.py (see decision log 2026-10-13).
+"""Guards for scripts/eval_coco_bbox.py (defects found 2026-10-13).
 
 Each case targets one defect of the legacy scorer, so a regression to that behaviour fails.
 """

@@ -20,10 +20,13 @@ import collections
 import glob
 import json
 import os
+from pathlib import Path
 import zipfile
 
 import numpy as np
 from scipy.spatial import cKDTree
+
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
 
 POHANG_NIGHT = {"pohang01", "pohang05"}
 MQ_NIGHT_PREFIX = "lj4"
@@ -230,10 +233,10 @@ def plot(env_info, frames, path, title):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--pohang-raw", default="/scratch-shared/rcampanella/water-debris-seg/depth_raw")
-    ap.add_argument("--pohang-nav-only", default="/scratch-shared/rcampanella/water-debris-seg/depth_raw/nav_only")
+    ap.add_argument("--pohang-raw", default=str(SCRATCH / "depth_raw"))
+    ap.add_argument("--pohang-nav-only", default=str(SCRATCH / "depth_raw/nav_only"))
     ap.add_argument("--pohang-ts", required=True, help="dir with pohang0X_stereo_timestamp.txt")
-    ap.add_argument("--mq-zip", default="/scratch-shared/rcampanella/water-debris-seg/depth_raw/multiaqua/MULTIAQUA_full.zip")
+    ap.add_argument("--mq-zip", default=str(SCRATCH / "depth_raw/multiaqua/MULTIAQUA_full.zip"))
     ap.add_argument("--gt-stats", nargs="*", default=[], help="ground-truth stats dirs (for D10 counts)")
     ap.add_argument("--frac", type=float, default=0.20)
     ap.add_argument("--k", type=int, default=5)

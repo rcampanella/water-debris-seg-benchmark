@@ -18,7 +18,7 @@ UNIFIED_CLASSES = ("debris", "dynamic_obstacle", "static_context", "water", "sky
 
 # Bridge LaRS panoptic category_id -> COCO panoptic category_id (GT-side, legacy ablation 01 path).
 # Ids corrected 2026-10-13 against configs/panoptic_coco_categories.json (cocodataset/panopticapi);
-# the previous ids pointed at spoon/knife/food-other/paper (see decision log). Superseded for
+# the previous ids pointed at spoon/knife/food-other/paper. Superseded for
 # ablation 01 by prediction-side remapping (scripts/eval_eomt_lars_panoptic_pq.py,
 # configs/coco133_to_lars_pred_map.json), because a one-to-one GT bridge penalises sibling
 # COCO classes (e.g. sea vs river). Kept only so the legacy dataset adapter is not wrong.

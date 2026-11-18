@@ -16,6 +16,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,7 +27,8 @@ sys.path.insert(0, str(REPO / "water-debris-seg"))
 import water_debris_seg.yolo_focal  # noqa: E402,F401  (needed to unpickle focal-loss checkpoints)
 import water_debris_seg.yolo_lora  # noqa: E402,F401  (needed to unpickle LoRA checkpoints)
 
-DATA = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+DATA = SCRATCH / "data/lars"
 STATS = ["mAP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large", "AR1", "AR10", "AR100", "AR_small", "AR_medium", "AR_large"]
 
 

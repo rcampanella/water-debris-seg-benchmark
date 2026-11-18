@@ -1,4 +1,4 @@
-"""Guard: the LaRS→COCO bridge must point at the COCO classes its comments name (decision log 2026-10-13)."""
+"""Guard: the LaRS→COCO bridge must point at the COCO classes its comments name (ids fixed 2026-10-13)."""
 
 import json
 import re

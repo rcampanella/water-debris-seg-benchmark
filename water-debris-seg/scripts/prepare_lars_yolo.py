@@ -27,10 +27,13 @@ import json
 import random
 import re
 from collections import Counter, defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
 
 KEEP = {1: "Static Obstacle", 11: "Boat/ship", 12: "Row boats", 13: "Paddle board", 14: "Buoy",
         15: "Swimmer", 16: "Animal", 17: "Float", 19: "Other"}
@@ -153,8 +156,8 @@ def box_check(recs, lars: Path, split: str, out_png: Path) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lars", type=Path, default=Path("/scratch-shared/rcampanella/water-debris-seg/data/lars"))
-    ap.add_argument("--out", type=Path, default=Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/yolo_boxes"))
+    ap.add_argument("--lars", type=Path, default=SCRATCH / "data/lars")
+    ap.add_argument("--out", type=Path, default=SCRATCH / "data/lars/yolo_boxes")
     ap.add_argument("--eval-dir", type=Path, default=Path(__file__).resolve().parents[2] / "eval_outputs/water_debris_seg/ablations/10_yolo_lars_boxes")
     ap.add_argument("--held-frac", type=float, default=0.10)
     ap.add_argument("--seed", type=int, default=0)

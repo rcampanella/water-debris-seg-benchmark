@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LEGACY scorer, kept only to reproduce pre-2026-10-13 numbers for auditing. DO NOT USE.
 
-Known defects (see docs/water_debris_seg_decision_log.md, 2026-10-13):
+Known defects (found 2026-10-13):
   - "mAP" = mean(AP@0.5, AP@0.75), not COCO AP@[.50:.95]
   - AP_small never counts false positives (precision is always 1)
   - images with GT but no predictions are skipped (their misses are not counted)

@@ -6,7 +6,7 @@
 #SBATCH -J wdseg-ab01-predremap
 #SBATCH -o /scratch-shared/%u/water-debris-seg/logs/ablation01_lars_pq_predremap-%j.out
 
-# Ablation 01 re-run (decision log 2026-10-13): LaRS val PQ in native LaRS space.
+# Ablation 01 re-run (fix of 2026-10-13): LaRS val PQ in native LaRS space.
 # Step 1 validates the script: ab03 native must reproduce EoMT validate val_pq_all 0.3945 (job 27660922).
 # Step 2 scores frozen COCO-133 EoMT with prediction-side remap (configs/coco133_to_lars_pred_map.json).
 set -euo pipefail

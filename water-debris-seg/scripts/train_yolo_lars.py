@@ -26,7 +26,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "water-debris-seg"))
 ABL = REPO / "eval_outputs/water_debris_seg/ablations/10_yolo_lars_boxes"
-DATA = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/yolo_boxes")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+DATA = SCRATCH / "data/lars/yolo_boxes"
 FIX = REPO / "eval_outputs/water_debris_seg/fairness_fixes"
 # --dataset: data root with stageA/B.yaml, output folder (runs/, sources/), run-name prefix, W&B group
 DATASETS = {

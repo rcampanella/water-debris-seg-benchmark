@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -34,7 +35,8 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "water-debris-seg"))
 
-LARS = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+LARS = SCRATCH / "data/lars"
 HELD10 = REPO / "data/water_debris/lars_backup/yolo_boxes/held10/labels"
 SAM_W = REPO / "data/water_debris/checkpoints/sam/sam2.1_l.pt"
 CAT_TO_IDX = {1: 0, 3: 1, 5: 2, 11: 3, 12: 4, 13: 5, 14: 6, 15: 7, 16: 8, 17: 9, 19: 10}

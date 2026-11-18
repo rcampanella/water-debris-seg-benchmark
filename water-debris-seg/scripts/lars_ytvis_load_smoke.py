@@ -22,7 +22,10 @@ from detectron2.data import DatasetCatalog  # noqa: E402
 from videomt.config import add_videomt_config  # noqa: E402
 from videomt.data_video.dataset_mapper import YTVISDatasetMapper  # noqa: E402
 
+from water_debris_seg.videomt.config_env import enable_env_vars_in_configs  # noqa: E402
 from water_debris_seg.videomt.lars_ytvis import register_lars_ytvis_splits  # noqa: E402
+
+enable_env_vars_in_configs()  # ${WATER_DEBRIS_SCRATCH_ROOT} in configs/ablation07_*.yaml
 
 
 def main() -> int:

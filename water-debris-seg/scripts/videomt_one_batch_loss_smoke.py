@@ -36,7 +36,10 @@ from water_debris_seg.videomt.keyframe_patch import (  # noqa: E402
     apply_keyframe_sampling_patch,
     apply_labeled_frames_loss_patch,
 )
+from water_debris_seg.videomt.config_env import enable_env_vars_in_configs  # noqa: E402
 from water_debris_seg.videomt.lars_ytvis import register_lars_ytvis_splits  # noqa: E402
+
+enable_env_vars_in_configs()  # ${WATER_DEBRIS_SCRATCH_ROOT} in configs/ablation07_*.yaml
 from water_debris_seg.videomt.prepare_targets_patch import apply_prepare_targets_patch  # noqa: E402
 
 

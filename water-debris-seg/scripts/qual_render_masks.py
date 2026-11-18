@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+import os
 from pathlib import Path
 
 import matplotlib
@@ -32,7 +33,8 @@ from PIL import Image  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 EVAL = REPO / "eval_outputs" / "water_debris_seg"
 Q = EVAL / "qualitative"
-LARS = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/val")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+LARS = SCRATCH / "data/lars/val"
 STATUS_COL = {"tp": "#2CA02C", "fp_bkg": "#D62728", "fp_loc": "#FF9896", "fp_dup": "#E377C2", "fp_merge": "#9467BD"}
 # LaRS model class index → (name, colour); panoptic order from eomt_adapters/lars_panoptic.py
 LARS_PAN = ["static obstacle", "water", "sky", "boat/ship", "row boat", "paddle board", "buoy", "swimmer",
@@ -221,7 +223,7 @@ def render_lars(index: list[str], dpi: int, n_worst: int) -> None:
     index += ["## lars_val — LaRS fine-tuned models vs pixel GT", "",
               f"Per-image table: [`lars_val_per_image.csv`](lars_val_per_image.csv) (198 images). Masks: "
               f"`masks/lars_val/{{semantic_lars,panoptic_lars}}/*.npz` (models: see `provenance.json` there). "
-              "GT: `/scratch-shared/rcampanella/water-debris-seg/data/lars/val/{semantic_masks,panoptic_masks}`.", "",
+              f"GT: `{LARS}/{{semantic_masks,panoptic_masks}}`.", "",
               "| # | Rule | Image | Obstacle IoU | Things found | Panel |", "|---|---|---|---|---|---|"]
     for k, (r, why) in enumerate(uniq, 1):
         stem = r["stem"]

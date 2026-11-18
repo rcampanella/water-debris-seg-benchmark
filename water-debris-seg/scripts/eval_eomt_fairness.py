@@ -22,6 +22,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,7 +33,8 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "water-debris-seg"))
 
-LARS_VAL = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/val")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+LARS_VAL = SCRATCH / "data/lars/val"
 LARS_GT = REPO / "eval_outputs/water_debris_seg/ablations/10_yolo_lars_boxes/sources/lars_val_gt_coco_boxes.json"
 BOX_SETS = {
     "flow": (REPO / "eval_outputs/water_debris_seg/ablations/04_flow_mask2box/sources/flow_test_gt_coco.json",

@@ -19,7 +19,7 @@ export PYTHONPATH="${WDS}:${PYTHONPATH:-}"
 
 python "${WDS}/scripts/verify_flow.py"
 
-# Resolve test split paths (see docs/FLOW_DATA.md)
+# Resolve test split paths (FloW-Img/test or test)
 TEST="${FLOW}/test"
 [[ -d "${FLOW}/FloW-Img/test" ]] && TEST="${FLOW}/FloW-Img/test"
 IMAGES="${TEST}/images"

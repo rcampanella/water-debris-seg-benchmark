@@ -2,10 +2,12 @@
 """Ensure LaRS->COCO bridge IDs exist in EoMT CLASS_MAPPING."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
-EOMT = Path("/scratch-shared/rcampanella/water-debris-seg/third_party/eomt")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+EOMT = SCRATCH / "third_party/eomt"
 PKG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(EOMT))

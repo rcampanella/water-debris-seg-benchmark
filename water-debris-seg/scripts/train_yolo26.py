@@ -34,7 +34,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 ABL = REPO / "eval_outputs/water_debris_seg/ablations/11_yolo26_family"
 CKPT = REPO / "data/water_debris/checkpoints/yolo"
-SCRATCH_LARS = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+SCRATCH_LARS = SCRATCH / "data/lars"
 SPLITS = REPO / "data/water_debris/yolo_splits"
 LARS_NAMES = ["Static Obstacle", "Boat/ship", "Row boats", "Paddle board", "Buoy", "Swimmer", "Animal", "Float", "Other"]
 LARS11_NAMES = LARS_NAMES + ["Water", "Sky"]

@@ -21,13 +21,15 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 EVAL = REPO / "eval_outputs" / "water_debris_seg"
-LARS_VAL = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/val/images")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+LARS_VAL = SCRATCH / "data/lars/val/images"
 
 
 def resolve(p: str) -> Path:

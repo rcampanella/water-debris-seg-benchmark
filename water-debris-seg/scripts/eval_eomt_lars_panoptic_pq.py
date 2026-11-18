@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LaRS val panoptic PQ in native LaRS label space, for native or COCO-133 EoMT checkpoints.
 
-Replaces the ablation 01 GT bridge (GT remapped to COCO ids; ids were wrong, see decision log
+Replaces the ablation 01 GT bridge (GT remapped to COCO ids; ids were wrong, found
 2026-10-13). Here the GT stays native LaRS and the *predictions* are remapped:
 
   --mode native   LaRS 11-class Lightning ckpt (ab03); no remap. Used to validate this script
@@ -19,12 +19,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-LARS_VAL = Path("/scratch-shared/rcampanella/water-debris-seg/data/lars/val")
+SCRATCH = Path(os.environ.get("WATER_DEBRIS_SCRATCH_ROOT", f"/scratch-shared/{os.environ.get('USER', '')}/water-debris-seg"))
+LARS_VAL = SCRATCH / "data/lars/val"
 CAT_TO_IDX = {1: 0, 3: 1, 5: 2, 11: 3, 12: 4, 13: 5, 14: 6, 15: 7, 16: 8, 17: 9, 19: 10}
 LARS_NAMES = ["Static Obstacle", "Water", "Sky", "Boat/ship", "Row boats", "Paddle board", "Buoy",
               "Swimmer", "Animal", "Float", "Other"]

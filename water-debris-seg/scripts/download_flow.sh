@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # FloW-Img — ORCA application portal (no public direct URL). See ORCAUBOAT/FloW-Dataset README.
 set -euo pipefail
-REPO="${HOME}/projects/water-debris-seg-benchmark"
-LOG="${REPO}/docs/water_debris_seg_decision_log.md"
 SCRATCH="${WATER_DEBRIS_SCRATCH_ROOT:-/scratch-shared/${USER}/water-debris-seg}"
 DEST="${SCRATCH}/data/flow"
 MARKER="${DEST}/.flow_img_extracted"
@@ -31,10 +29,7 @@ Manual steps:
 
 Benchmark target on scratch: ${DEST}/
 
-Layout + sbatch order: ${REPO}/water-debris-seg/docs/FLOW_DATA.md
+Then check the layout with scripts/verify_flow.py and run the ablation04_* Slurm jobs.
 EOF
 
-{
-  echo "| $(date +%Y-%m-%d) | FloW-Img auto-download | Blocked — ORCA portal application |"
-} >> "$LOG" 2>/dev/null || true
 exit 2
