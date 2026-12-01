@@ -70,3 +70,16 @@ water-debris-seg/docs/
 data/water_debris/README.md
 data/water_debris/DISK_BUDGET.md
 data/water_debris/checkpoints/README.md
+
+# Generated depth datasets and downloaded YOLO checkpoints (local only)
+data/water_debris/depth_d01tf/
+data/water_debris/depth_d02/
+data/water_debris/checkpoints/yolo/
+
+# Experiment-specific analysis scripts (local only; results live in eval_outputs/)
+water-debris-seg/scripts/depth/check_water_points.py
+water-debris-seg/scripts/depth/compare_d01lr.py
+water-debris-seg/scripts/depth/compare_d01tf.py
+water-debris-seg/scripts/depth/compare_d02.py
+water-debris-seg/scripts/depth/make_d02_tex.py
+water-debris-seg/scripts/depth/d02_tex_to_readme.py

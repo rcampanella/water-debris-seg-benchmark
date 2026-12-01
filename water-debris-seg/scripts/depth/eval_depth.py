@@ -10,8 +10,8 @@ Relative table (D13): pinned MDEC evaluator (toshas/mdec_benchmark @ 4037628 + o
   neighbours by exact PyTorch search instead of the compiled Chamfer kernel, validated in Q11).
 Absolute table (D13): metrics_benchmark (KITTI devkit formulas, checked equal to the devkit in Q11) on the
   unaligned prediction, no capping: SILog (LogSI, log(m)*100), absErrorRel %, sqErrorRel %, iRMSE 1/km, MAE, RMSE.
-Every metric overall (gt <= max depth) and per band 0-5 / 5-10 / 10-15 / 15-20 m (alignment always from the whole
-image); per-image values in <out>.jsonl, means + bootstrap 95 % CI over images in <out>.json.
+Every metric overall (gt <= max depth) and per band (--bands edges; default 0-5 / 5-10 / 10-15 / 15-20 m; alignment
+always from the whole image); per-image values in <out>.jsonl, means + bootstrap 95 % CI over images in <out>.json.
 """
 import argparse
 import glob
@@ -28,7 +28,7 @@ import torch
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 MDEC = os.path.join(REPO, "third_party", "mdec_benchmark")
-BANDS = [(0, 5), (5, 10), (10, 15), (15, 20)]
+BANDS = [(0, 5), (5, 10), (10, 15), (15, 20)]   # default; overridden by --bands
 
 
 def load_mdec():
@@ -122,8 +122,13 @@ def main():
     ap.add_argument("--K", required=True, help="fx,fy,cx,cy of the (undistorted) images")
     ap.add_argument("--refit-split", default="test_day", help="split used for the D12 metric-scale refit (fine-tuned)")
     ap.add_argument("--max-depth", type=float, default=20.0); ap.add_argument("--device", default="0")
+    ap.add_argument("--bands", default=None, help="band edges in m, e.g. 0,20,40,60,80,100 (default: 0,5,10,15,20)")
     ap.add_argument("--out", required=True, help="output prefix (.json, .jsonl)")
     a = ap.parse_args()
+    global BANDS
+    if a.bands:
+        e = [float(x) for x in a.bands.split(",")]
+        BANDS = [(int(x) if x.is_integer() else x, int(y) if y.is_integer() else y) for x, y in zip(e[:-1], e[1:])]
     ev, mt = load_mdec()
     from ultralytics import YOLO
     model = YOLO(a.weights)
@@ -143,7 +148,7 @@ def main():
         variants["refit"] = float(np.exp(b))
     rng = np.random.default_rng(0)
     summary = {"weights": a.weights, "weights_sha256": sha256(a.weights), "arm": a.arm, "data": a.data, "split": a.split,
-               "n_images": len(ims), "max_depth": a.max_depth, "K": a.K, "refit": refit, "variants": {}}
+               "n_images": len(ims), "max_depth": a.max_depth, "bands": BANDS, "K": a.K, "refit": refit, "variants": {}}
     with open(a.out + ".jsonl", "w") as fj:
         for var, s in variants.items():
             per = []

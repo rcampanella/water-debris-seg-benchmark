@@ -12,14 +12,17 @@
 set -euo pipefail
 REPO="${HOME}/projects/water-debris-seg-benchmark"
 SPLIT="${REPO}/eval_outputs/water_debris_depth/ablations/D01_rgb/sources/gt_unadapted_v1"
-OUT="${REPO}/data/water_debris/depth_d01"
-GT="/scratch-shared/${USER}/water-debris-seg/depth_gt/unadapted_v1"
+OUT="${REPO}/${OUT_DIR:-data/water_debris/depth_d01}"
+GT="/scratch-shared/${USER}/water-debris-seg/depth_gt/${GT_VERSION:-unadapted_v1}"
 # shellcheck disable=SC1091
 source "${HOME}/envs/wdseg-eomt/bin/activate"
 cd /scratch-shared/${USER}/water-debris-seg
-for src in multiaqua pohang; do
+EXTRA=(); [[ -n "${TRAIN_MIN_POINTS:-}" ]] && EXTRA=(--train-min-points "${TRAIN_MIN_POINTS}")
+[[ -n "${ALL_MIN_POINTS:-}" ]] && EXTRA+=(--all-min-points "${ALL_MIN_POINTS}")
+EXTRA+=(--max-depth "${MAX_DEPTH:-20}")
+for src in ${SOURCES:-multiaqua pohang}; do
   python -I "${REPO}/water-debris-seg/scripts/depth/prepare_depth_dataset.py" --source "$src" \
-    --manifest "${SPLIT}/manifest_standard_${src}.json" --gt "${GT}" --out "${OUT}" --workers 16
+    --manifest "${SPLIT}/manifest_standard_${src}.json" --gt "${GT}" --out "${OUT}" --workers 16 "${EXTRA[@]}"
 done
 du -sh "${OUT}"/*
 echo "done prepare"
