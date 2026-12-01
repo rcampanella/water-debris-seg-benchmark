@@ -83,3 +83,4 @@ water-debris-seg/scripts/depth/compare_d01tf.py
 water-debris-seg/scripts/depth/compare_d02.py
 water-debris-seg/scripts/depth/make_d02_tex.py
 water-debris-seg/scripts/depth/d02_tex_to_readme.py
+water-debris-seg/scripts/depth/make_depth_section_tex.py
